@@ -10,8 +10,8 @@
 <dot>
 digraph G {
   rankdir=LR
-  Netz101010029 [shape=none, label="10.10.10.0/29\ninternal", image="cloud.gif"]
-  Netz202020028 [shape=none, label="20.20.20.0/28\ndmz1", image="cloud.gif"]
-  Netz808080028 [shape=none, label="80.80.80.0/28\ndmz2", image="cloud.gif"]
+  Netz101010029 [shape=none, label="10.10.10.0/29\ninternal"]
+  Netz202020028 [shape=none, label="20.20.20.0/28\ndmz1"]
+  Netz808080028 [shape=none, label="80.80.80.0/28\ndmz2"]
 }
 </dot>
