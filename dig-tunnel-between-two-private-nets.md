@@ -9,10 +9,10 @@
 
 ![Alt text](http://g.gravizo.com/g?
 digraph G {
-  NetA [label="10.0.0.0/24"]
-  GA [shape=box, label="GW_A"]
-  Internet [label="internet"]
-  GB [shape=box, label="GW_B"]
-  NetB [label="10.0.1.0/24"]
+  NetA [label="10.0.0.0/24"];
+  GA [shape=box, label="GW_A"];
+  Internet [label="internet"];
+  GB [shape=box, label="GW_B"];
+  NetB [label="10.0.1.0/24"];
 }
 )
