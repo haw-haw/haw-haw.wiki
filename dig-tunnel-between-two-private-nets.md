@@ -63,7 +63,7 @@ ifup gw;
 digraph G {
   rankdir="LR";
   subgraph cluster_NetA {
-    graph [style=filled,color=lightsalmon1,shape=box];
+    graph [style=dotted,color=lightsalmon1,shape=circle];
     label="NetA\\n10.0.0.0/24";
     GA [shape=box, label="GW_A\\n.1"];
   }
