@@ -19,5 +19,6 @@ digraph G {
   GB [shape=box, label="GW_B"];
   NetB -> GB [dir=none, headlabel=".1"];
   NetB [label="10.0.1.0/24"];
+  GA -> GB [dir="none", style="dotted"];
 }
 )
