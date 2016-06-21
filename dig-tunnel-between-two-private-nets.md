@@ -9,7 +9,7 @@
 
 ## 场景一
 如下图所示：两个私网的网关都分别直接有公网地址。这个场景应该是最普遍的场景。
-![Alt text](http://g.gravizo.com/g?
+![场景一拓扑图](http://g.gravizo.com/g?
 digraph G {
   rankdir="LR";
   NetA [label="NetA\\n10.0.0.0/24"];
@@ -56,3 +56,25 @@ ifup gw;
 
 1. 避免引入虚接口gw上的端对端地址（反之如果引入虚接口的端对端地址会带来多少的事儿做过的人都知道）
 2. 这样配置非常清晰，可以单独起、停虚接口
+
+## 场景二
+
+![场景一拓扑图](http://g.gravizo.com/g?
+digraph G {
+  rankdir="LR";
+  subgraph cluster_NetA {
+    graph [style=filled,color=lightsalmon1,shape=box];
+    label="NetA\\n10.0.0.0/24";
+    GA [shape=box, label="GW_A\\n.1"];
+  }
+  FWA [shape=box, label="Firewall A"];
+  cluster_NetA -> FWA [dir=none];
+  FWA -> Internet [dir=none, taillabel="1.1.1.1"];
+  Internet [label="internet"];
+  Internet -> GB [dir=none, headlabel="2.2.2.2"];
+  GB [shape=box, label="GW_B"];
+  GB -> NetB [dir=none, taillabel=".1"];
+  NetB [label="NetB\\n10.0.1.0/24"];
+  GA -> GB [dir="none", style="dotted", label="GRE tunnel", headlabel="gw", taillabel="gw"];
+}
+)
