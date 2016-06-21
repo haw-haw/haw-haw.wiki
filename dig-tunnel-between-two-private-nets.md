@@ -48,6 +48,6 @@ BOOTPROTO=none
 ```
 
 最后，分别在GW_A和GW_B上分别激活网络设备gw即可，具体命令是：
-```bash
+```Shell
 ifup gw;
 ```
