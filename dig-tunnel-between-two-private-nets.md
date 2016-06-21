@@ -13,12 +13,12 @@ digraph G {
   NetA [label="10.0.0.0/24"];
   NetA -> GA [dir=none, headlabel=".1"];
   GA [shape=box, label="GW_A"];
-  GA -> Internet [dir=none];
+  GA -> Internet [dir=none, taillabel="1.1.1.1"];
   Internet [label="internet"];
-  Internet -> GB [dir=none];
+  Internet -> GB [dir=none, headlabel="2.2.2.2"];
   GB [shape=box, label="GW_B"];
   GB -> NetB [dir=none, label=".1"];
   NetB [label="10.0.1.0/24"];
-  GA -> GB [dir="none", style="dotted"];
+  GA -> GB [dir="none", style="dotted", label="GRE tunnel"];
 }
 )
