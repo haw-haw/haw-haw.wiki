@@ -7,11 +7,11 @@
 # In detail
 下面就以在CentOS6.*下为例来讲下怎样打洞（GRE tunnel），其他Linux发行版下的情况可以同理推之。
 
-<dot>
+![Alt text](http://g.gravizo.com/g?
 digraph G {
   rankdir=LR
   Netz101010029 [shape=none, label="10.10.10.0/29\ninternal"]
   Netz202020028 [shape=none, label="20.20.20.0/28\ndmz1"]
   Netz808080028 [shape=none, label="80.80.80.0/28\ndmz2"]
 }
-</dot>
+)
