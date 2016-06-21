@@ -62,8 +62,9 @@ ifup gw;
 ![场景一拓扑图](http://g.gravizo.com/g?
 digraph G {
   rankdir="LR";
+  compound=true;
   subgraph cluster_NetA {
-    graph [style=dotted,color=lightsalmon1,shape=circle];
+    graph [style=dotted];
     label="NetA\\n10.0.0.0/24";
     GA [shape=box, label="GW_A\\n.1"];
   }
