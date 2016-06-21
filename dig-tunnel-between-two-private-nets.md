@@ -77,9 +77,9 @@ digraph G {
   FWA -> GA [dir="none", lhead="cluster_NetA"];
   FWA -> Internet [dir=none, taillabel="1.1.1.1", minlen=2, labeldistance=2];
   GA -> Internet [dir=none, style="dashed", taillabel="1.1.1.1(NAT)", constraint=false, labeldistance=3];
-  Internet -> GB [dir=none, headlabel="2.2.2.2", minlen=2, labeldistance=2];
+  Internet -> GB [dir=none, headlabel="2.2.2.2", minlen=1.5, labeldistance=2];
   GB -> NetB [dir=none, taillabel=".1"];
-  GA -> GB [dir="none", style="dotted", label="GRE tunnel", headlabel="gw", taillabel="gw", constraint=false];
+  GA -> GB [dir="none", style="dotted", label="GRE tunnel", headlabel="gw", taillabel="gw", constraint=false, labeldistance=1];
   {rank=same GB NetB}
   {rank=same FWA GA}
 }
