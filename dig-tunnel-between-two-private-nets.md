@@ -110,6 +110,41 @@ ifup gw;
 
 细心的人会发现，这两种场景下配置文件是一样的！对，就是一样的。:)
 
+## 场景三
+如下图所示：两个私网的网关（GA和GB）都没有公网地址，都是通过防火墙设备(Firewall_A和Firewall_B)上分别做的一对一的NAT(ip分别是1.1.1.1和2.2.2.2)。
+
+![场景三拓扑图](http://g.gravizo.com/g?
+digraph G {
+  newrank=true;
+  rankdir=LR;
+  compound=true;
+  subgraph cluster_NetA {
+    rankdir=LR;
+    graph [style="dotted"];
+    label="NetA\\n10.0.0.0/24";
+    GA [shape=box, label="GW_A\\n.1"];
+  }
+  FWA [shape=box, label="Firewall A"];
+  Internet [label="internet"];
+  subgraph cluster_NetB {
+    rankdir=LR;
+    graph [style="dotted"];
+    label="NetB\\n10.0.1.0/24";
+    GB [shape=box, label="GW_B\\n.1"];
+  }
+  FWB [shape=box, label="Firewall B"];
+  FWA -> GA [dir="none", lhead="cluster_NetA"];
+  FWA -> Internet [dir=none, taillabel="1.1.1.1", minlen=2, labeldistance=2];
+  GA -> Internet [dir=none, style="dashed", taillabel="1.1.1.1(NAT)", constraint=false, labeldistance=3];
+  Internet -> FWB [dir="none", taillabel="2.2.2.2", minlen=2, labeldistance=2];
+  FWB -> GB [dir="none", lhead="cluster_NetB"];
+  Internet -> GB [dir=none, style="dashed", headlabel="2.2.2.2(NAT)", minlen=1.5, labeldistance=2];
+  GA -> GB [dir="none", style="dotted", label="GRE tunnel", headlabel="gw", taillabel="gw", constraint=false, labeldistance=1];
+  {rank=same GB NetB}
+  {rank=same FWA GA}
+}
+)
+
 # 优点
 
 这样配置的好处是显而易见的：
