@@ -7,6 +7,8 @@
 # In detail
 下面就以在CentOS6.*下为例来讲下怎样打洞（GRE tunnel），其他Linux发行版下的情况可以同理推之。
 
+## 场景一
+如下图所示：这个场景应该是最普遍的场景，两个私网的网关都分别直接有公网地址。
 ![Alt text](http://g.gravizo.com/g?
 digraph G {
   rankdir="LR";
