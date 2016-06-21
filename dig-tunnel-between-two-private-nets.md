@@ -8,7 +8,7 @@
 下面就以在CentOS6.*下为例来讲下怎样打洞（GRE tunnel），其他Linux发行版下的情况可以同理推之。
 
 ## 场景一
-如下图所示：这个场景应该是最普遍的场景，两个私网的网关都分别直接有公网地址。
+如下图所示：两个私网的网关都分别直接有公网地址。这个场景应该是最普遍的场景。
 ![Alt text](http://g.gravizo.com/g?
 digraph G {
   rankdir="LR";
@@ -24,3 +24,13 @@ digraph G {
   GA -> GB [dir="none", style="dotted", label="GRE tunnel", headlabel="gw", taillabel="gw"];
 }
 )
+这个配置是最好写了，在GW_A上写配置文件/etc/sysconfig/network-scripts/ifcfg-gw
+```ApacheConf
+DEVICE=gw
+ONBOOT=yes
+TYPE=GRE
+PEER_OUTER_IPADDR=2.2.2.2
+PEER_INNER_IPADDR=10.0.1.0/24
+MY_INNER_IPADDR=10.0.0.1
+BOOTPROTO=none
+```
