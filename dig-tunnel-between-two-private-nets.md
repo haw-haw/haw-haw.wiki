@@ -24,13 +24,25 @@ digraph G {
   GA -> GB [dir="none", style="dotted", label="GRE tunnel", headlabel="gw", taillabel="gw"];
 }
 )
+
 这个配置是最好写了，在GW_A上写配置文件/etc/sysconfig/network-scripts/ifcfg-gw
-```ApacheConf
+```
 DEVICE=gw
 ONBOOT=yes
 TYPE=GRE
 PEER_OUTER_IPADDR=2.2.2.2
 PEER_INNER_IPADDR=10.0.1.0/24
 MY_INNER_IPADDR=10.0.0.1
+BOOTPROTO=none
+```
+
+同样的，在GW_B上写配置文件/etc/sysconfig/network-scripts/ifcfg-gw
+```
+DEVICE=gw
+ONBOOT=yes
+TYPE=GRE
+PEER_OUTER_IPADDR=1.1.1.1
+PEER_INNER_IPADDR=10.0.0.0/24
+MY_INNER_IPADDR=10.0.1.1
 BOOTPROTO=none
 ```
