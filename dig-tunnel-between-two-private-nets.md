@@ -68,7 +68,7 @@ digraph G {
     GA [shape=box, label="GW_A\\n.1"];
   }
   FWA [shape=box, label="Firewall A"];
-  cluster_NetA -> FWA [dir=none];
+  GA -> FWA [dir=none, ltail=cluster_NetA];
   FWA -> Internet [dir=none, taillabel="1.1.1.1"];
   Internet [label="internet"];
   Internet -> GB [dir=none, headlabel="2.2.2.2"];
