@@ -5,4 +5,4 @@
 2. 办公、管理都走私网，貌似更显得专业、安全一些
 
 # In detail
-下面就以在CentOS6.*下为例来讲下怎样打洞（GRE tunnel）
+下面就以在CentOS6.*下为例来讲下怎样打洞（GRE tunnel），其他Linux发行版下的情况可以同理推之。
