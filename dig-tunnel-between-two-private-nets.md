@@ -15,11 +15,5 @@ Netz101010029 [shape=none, label="10.10.10.0/29\ninternal", image="cloud.gif"]
 Netz202020028 [shape=none, label="20.20.20.0/28\ndmz1", image="cloud.gif"]
 Netz808080028 [shape=none, label="80.80.80.0/28\ndmz2", image="cloud.gif"]
 
-Netz303030024 [shape=none, label="30.30.30.0/24\n", image="cloud_routed_net.gif"]
-Netz404040024 [shape=none, label="40.40.40.0/24\n", image="cloud_routed_net.gif"]
-Netz505050024 [shape=none, label="50.50.50.0/24\ndmz3", image="cloud_routed_net.gif"]
-Netz606060024 [shape=none, label="60.60.60.0/24\n", image="cloud_routed_net.gif"]
-Netz707070024 [shape=none, label="70.70.70.0/24\n", image="cloud_routed_net.gif"]
-
 }
 )
