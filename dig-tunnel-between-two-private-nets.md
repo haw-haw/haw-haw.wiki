@@ -10,10 +10,11 @@
 ![Alt text](http://g.gravizo.com/g?
 digraph G {
   NetA [label="10.0.0.0/24"];
-  NetA -> GA [dir=none];
+  NetA -> GA [dir=none, label=".1"];
   GA [shape=box, label="GW_A"];
   Internet [label="internet"];
   GB [shape=box, label="GW_B"];
+  NetB -> GB [dir=none, label=".1"];
   NetB [label="10.0.1.0/24"];
 }
 )
