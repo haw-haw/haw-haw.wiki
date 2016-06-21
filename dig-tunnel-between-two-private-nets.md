@@ -74,7 +74,7 @@ digraph G {
   Internet [label="internet"];
   GB [shape=box, label="GW_B"];
   NetB [label="NetB\\n10.0.1.0/24"];
-  GA -> FWA [dir="none", ltail="cluster_NetA"];
+  GA -> FWA [dir="none", ltail="cluster_NetA", minlen=2];
   FWA -> Internet [dir=none, taillabel="1.1.1.1"];
   GA -> Internet [dir=none, style="dashed", taillabel="1.1.1.1(NAT)", constraint=false];
   Internet -> GB [dir=none, headlabel="2.2.2.2"];
