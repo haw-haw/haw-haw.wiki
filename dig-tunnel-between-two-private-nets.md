@@ -52,11 +52,6 @@ BOOTPROTO=none
 ifup gw;
 ```
 
-这样配置的好处是显而易见的：
-
-1. 避免引入虚接口gw上的端对端地址（反之如果引入虚接口的端对端地址会带来多少的事儿做过的人都知道）
-2. 这样配置非常清晰，可以单独起、停虚接口
-
 ## 场景二
 如下图所示：只有一个私网的网关（GB）直接有公网地址，另外一个(GA)没有直接接公网，但是它在Firewall_A设备上有个一对一的NAT(ip是1.1.1.1)，这个情况就稍稍复杂一些。
 
@@ -85,3 +80,39 @@ digraph G {
   {rank=same FWA GA}
 }
 )
+
+在GW_A上写配置文件/etc/sysconfig/network-scripts/ifcfg-gw
+```
+DEVICE=gw
+ONBOOT=yes
+TYPE=GRE
+PEER_OUTER_IPADDR=2.2.2.2
+PEER_INNER_IPADDR=10.0.1.0/24
+MY_INNER_IPADDR=10.0.0.1
+BOOTPROTO=none
+```
+
+同样的，在GW_B上写配置文件/etc/sysconfig/network-scripts/ifcfg-gw
+```
+DEVICE=gw
+ONBOOT=yes
+TYPE=GRE
+PEER_OUTER_IPADDR=1.1.1.1
+PEER_INNER_IPADDR=10.0.0.0/24
+MY_INNER_IPADDR=10.0.1.1
+BOOTPROTO=none
+```
+
+最后，分别在GW_A和GW_B上分别激活网络设备gw即可，具体命令是：
+```Shell
+ifup gw;
+```
+
+细心的人会发现，这两种场景下配置文件是一样的！对，就是一样的。:)
+
+# 优点
+
+这样配置的好处是显而易见的：
+
+1. 避免引入虚接口gw上的端对端地址（反之如果引入虚接口的端对端地址会带来多少的事儿做过的人都知道）
+2. 这样配置非常清晰，可以单独起、停虚接口
