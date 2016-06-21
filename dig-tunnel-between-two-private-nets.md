@@ -59,7 +59,7 @@ ifup gw;
 
 ## 场景二
 
-![场景一拓扑图](http://g.gravizo.com/g?
+![场景二拓扑图](http://g.gravizo.com/g?
 digraph G {
   rankdir="LR";
   compound=true;
