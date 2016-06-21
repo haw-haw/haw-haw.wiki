@@ -20,7 +20,7 @@ digraph G {
   Internet -> GB [dir=none, headlabel="2.2.2.2"];
   GB [shape=box, label="GW_B"];
   GB -> NetB [dir=none, taillabel=".1"];
-  NetB [NetB\\nlabel="10.0.1.0/24"];
+  NetB [label="NetB\\n10.0.1.0/24"];
   GA -> GB [dir="none", style="dotted", label="GRE tunnel", headlabel="gw", taillabel="gw"];
 }
 )
