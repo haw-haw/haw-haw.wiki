@@ -61,22 +61,26 @@ ifup gw;
 
 ![场景二拓扑图](http://g.gravizo.com/g?
 digraph G {
-  rankdir="LR";
+  newrank=true;
+  rankdir=LR;
   compound=true;
   subgraph cluster_NetA {
-    graph [style=dotted];
+    rankdir=LR;
+    graph [style="dotted"];
     label="NetA\\n10.0.0.0/24";
     GA [shape=box, label="GW_A\\n.1"];
   }
   FWA [shape=box, label="Firewall A"];
-  GA -> FWA [dir=none, ltail=cluster_NetA];
-  FWA -> Internet [dir=none, taillabel="1.1.1.1"];
   Internet [label="internet"];
-  GA -> Internet [dir=none, style="dotted", taillabel="1.1.1.1(NAT)"];
-  Internet -> GB [dir=none, headlabel="2.2.2.2"];
   GB [shape=box, label="GW_B"];
-  GB -> NetB [dir=none, taillabel=".1"];
   NetB [label="NetB\\n10.0.1.0/24"];
-  GA -> GB [dir="none", style="dotted", label="GRE tunnel", headlabel="gw", taillabel="gw"];
+  FWA -> GA [dir="none", lhead=cluster_NetA];
+  FWA -> Internet [dir=none, taillabel="1.1.1.1"];
+  GA -> Internet [dir=none, style="dotted", taillabel="1.1.1.1(NAT)", constraint=false];
+  Internet -> GB [dir=none, headlabel="2.2.2.2"];
+  GB -> NetB [dir=none, taillabel=".1"];
+  GA -> GB [dir="none", style="dotted", label="GRE tunnel", headlabel="gw", taillabel="gw", constraint=false];
+  {rank=same;GB;NetB}
+  {rank=same;FWA;GA}
 }
 )
