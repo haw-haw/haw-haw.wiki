@@ -12,7 +12,7 @@
 ![Alt text](http://g.gravizo.com/g?
 digraph G {
   rankdir="LR";
-  NetA [label=<NetA<br>10.0.0.0/24>];
+  NetA [label="NetA\\n10.0.0.0/24"];
   NetA -> GA [dir=none, headlabel=".1"];
   GA [shape=box, label="GW_A"];
   GA -> Internet [dir=none, taillabel="1.1.1.1"];
