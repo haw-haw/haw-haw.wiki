@@ -12,9 +12,11 @@ digraph G {
   NetA [label="10.0.0.0/24"];
   NetA -> GA [dir=none, headlabel=".1"];
   GA [shape=box, label="GW_A"];
+  GA -> Internet [dir=none];
   Internet [label="internet"];
+  Internet -> GB [dir=none];
   GB [shape=box, label="GW_B"];
-  NetB -> GB [dir=none, taillabel=".1"];
+  GB -> NetB [dir=none, taillabel=".1"];
   NetB [label="10.0.1.0/24"];
 }
 )
