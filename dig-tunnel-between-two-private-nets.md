@@ -9,6 +9,7 @@
 
 ![Alt text](http://g.gravizo.com/g?
 digraph G {
+  rankdir="LR";
   NetA [label="10.0.0.0/24"];
   NetA -> GA [dir=none, headlabel=".1"];
   GA [shape=box, label="GW_A"];
