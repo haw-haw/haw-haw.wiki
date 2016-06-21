@@ -140,7 +140,7 @@ digraph G {
   FWB -> GB [dir="none", lhead="cluster_NetB"];
   Internet -> GB [dir=none, style="dashed", headlabel="2.2.2.2(NAT)", minlen=1.5, labeldistance=2];
   GA -> GB [dir="none", style="dotted", label="GRE tunnel", headlabel="gw", taillabel="gw", constraint=false, labeldistance=1];
-  {rank=same GB NetB}
+  {rank=same FWB GB}
   {rank=same FWA GA}
 }
 )
