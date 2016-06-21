@@ -133,11 +133,11 @@ digraph G {
     GB [shape=box, label="GW_B\\n.1"];
   }
   FWB [shape=box, label="Firewall B"];
-  FWA -> GA [dir="none", lhead="cluster_NetA"];
   FWA -> Internet [dir=none, taillabel="1.1.1.1", minlen=2, labeldistance=2];
-  GA -> Internet [dir=none, style="dashed", taillabel="1.1.1.1(NAT)", constraint=false, labeldistance=3];
-  Internet -> FWB [dir="none", taillabel="2.2.2.2", minlen=2, labeldistance=2];
+  Internet -> FWB [dir="none", headlabel="2.2.2.2", minlen=2, labeldistance=2];
+  FWA -> GA [dir="none", lhead="cluster_NetA"];
   FWB -> GB [dir="none", lhead="cluster_NetB"];
+  GA -> Internet [dir=none, style="dashed", taillabel="1.1.1.1(NAT)", constraint=false, labeldistance=3];
   Internet -> GB [dir=none, style="dashed", headlabel="2.2.2.2(NAT)", minlen=1.5, labeldistance=2];
   GA -> GB [dir="none", style="dotted", label="GRE tunnel", headlabel="gw", taillabel="gw", constraint=false, labeldistance=1];
   {rank=same FWB GB}
