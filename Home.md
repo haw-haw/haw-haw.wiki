@@ -1,1 +1,1 @@
-Welcome to the haw-haw wiki!
+Welcome to the haw-haw wiki@github!
