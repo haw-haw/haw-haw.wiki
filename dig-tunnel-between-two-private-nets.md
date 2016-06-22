@@ -12,16 +12,18 @@
 ![场景一拓扑图](http://g.gravizo.com/g?
 digraph G {
   rankdir="LR";
-  NetA [label="NetA\\n10.0.0.0/24"];
-  NetA -> GA [dir=none, headlabel=".1"];
   GA [shape=box, label="GW_A"];
+  NetA [label="NetA\\n10.0.0.0/24"];
+  GA -> NetA [dir=none, taillabel=".1"];
   GA -> Internet [dir=none, taillabel="1.1.1.1"];
   Internet [label="internet"];
   Internet -> GB [dir=none, headlabel="2.2.2.2"];
   GB [shape=box, label="GW_B"];
   GB -> NetB [dir=none, taillabel=".1"];
   NetB [label="NetB\\n10.0.1.0/24"];
-  GA -> GB [dir="none", style="dotted", label="GRE tunnel", headlabel="gw", taillabel="gw"];
+  GA -> GB [dir="none", style="dotted", label="GRE tunnel", headlabel="gw", taillabel="gw", constraint=false];
+  {rank=same GA NetA}
+  {rank=same GB NetB}
 }
 )
 
@@ -60,17 +62,17 @@ digraph G {
   newrank=true;
   rankdir=LR;
   compound=true;
+  FWA [shape=box, label="Firewall A"];
   subgraph cluster_NetA {
     rankdir=LR;
     graph [style="dotted"];
     label="NetA\\n10.0.0.0/24";
     GA [shape=box, label="GW_A\\n.1"];
   }
-  FWA [shape=box, label="Firewall A"];
   Internet [label="internet"];
   GB [shape=box, label="GW_B"];
   NetB [label="NetB\\n10.0.1.0/24"];
-  FWA -> GA [dir="none", lhead="cluster_NetA"];
+  FWA -> GA [dir="none", lhead="cluster_NetA", minlen=2];
   FWA -> Internet [dir=none, taillabel="1.1.1.1", minlen=2, labeldistance=2];
   GA -> Internet [dir=none, style="dashed", taillabel="1.1.1.1(NAT)", constraint=false, labeldistance=3];
   Internet -> GB [dir=none, headlabel="2.2.2.2", minlen=1.5, labeldistance=2];
@@ -118,25 +120,25 @@ digraph G {
   newrank=true;
   rankdir=LR;
   compound=true;
+  FWA [shape=box, label="Firewall A"];
   subgraph cluster_NetA {
     rankdir=LR;
     graph [style="dotted"];
     label="NetA\\n10.0.0.0/24";
     GA [shape=box, label="GW_A\\n.1"];
   }
-  FWA [shape=box, label="Firewall A"];
   Internet [label="internet"];
+  FWB [shape=box, label="Firewall B"];
   subgraph cluster_NetB {
     rankdir=LR;
     graph [style="dotted"];
     label="NetB\\n10.0.1.0/24";
     GB [shape=box, label="GW_B\\n.1"];
   }
-  FWB [shape=box, label="Firewall B"];
   FWA -> Internet [dir=none, taillabel="1.1.1.1", minlen=2, labeldistance=2];
   Internet -> FWB [dir="none", headlabel="2.2.2.2", minlen=2, labeldistance=2];
-  FWA -> GA [dir="none", lhead="cluster_NetA"];
-  FWB -> GB [dir="none", lhead="cluster_NetB"];
+  FWA -> GA [dir="none", lhead="cluster_NetA", minlen=2];
+  FWB -> GB [dir="none", lhead="cluster_NetB", minlen=2];
   GA -> Internet [dir=none, style="dashed", taillabel="1.1.1.1(NAT)", constraint=false, labeldistance=3];
   Internet -> GB [dir=none, style="dashed", headlabel="2.2.2.2(NAT)", minlen=1.5, labeldistance=2];
   GA -> GB [dir="none", style="dotted", label="GRE tunnel", headlabel="gw", taillabel="gw", constraint=false, labeldistance=1];
@@ -144,6 +146,8 @@ digraph G {
   {rank=same FWA GA}
 }
 )
+
+这种场景下，其实GA和GB上的配置跟前两种场景其实也应该是一样的。：）
 
 # 优点
 
